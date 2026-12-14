@@ -9,6 +9,8 @@ html {
 }
 
 .page {
+  display: flex;
+  flex-direction: column;
   min-block-size: 100vh;
   margin: 0;
   padding: 0;
@@ -51,13 +53,11 @@ button {
 
 .content {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(420px, 1fr);
-  gap: 40px;
-  inline-size: min(calc(100% - 76px), 1440px);
-  min-block-size: 100vh;
-  margin-inline: auto;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  gap: 30px;
+  inline-size: min(calc(100% - 60px), 1140px);
+  margin: auto;
   align-items: end;
-  padding-block: 30px;
 }
 
 .result {
@@ -202,7 +202,6 @@ button {
 
 .button:active {
   background-color: #545050;
-  color: #fff;
 }
 
 .button:focus-visible {
@@ -217,7 +216,7 @@ button {
 .content__details {
   display: flex;
   flex-direction: column;
-  gap: 26px;
+  gap: 18.5px;
   min-inline-size: 0;
 }
 
@@ -225,7 +224,7 @@ button {
   font-family: Oswald, Arial, sans-serif;
   font-size: clamp(56px, 7vw, 75px);
   font-weight: 700;
-  line-height: 0.9;
+  line-height: 0.933333;
   text-transform: uppercase;
 }
 
@@ -235,9 +234,9 @@ button {
 
 .content__list-container {
   position: relative;
-  min-block-size: 0;
-  flex: 1;
-  max-block-size: 75vh;
+  flex: 0 0 300px;
+  block-size: 300px;
+  min-block-size: 300px;
   overflow-x: hidden;
   overflow-y: auto;
 }
@@ -245,7 +244,8 @@ button {
 .content__list {
   display: flex;
   flex-direction: column;
-  gap: 30px;
+  gap: 27px;
+  padding-block-start: 5px;
 }
 
 .content__list-item {
@@ -296,24 +296,20 @@ button {
 .content__video-card-thumbnail {
   display: block;
   inline-size: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 1.85 / 1;
   object-fit: cover;
   object-position: center;
 }
 
-.content__card-link:hover .content__video-card-title {
-  text-decoration: underline;
+.content__card-link:hover .content__video-card-title,
+.content__card-link:hover .content__video-card-description-text {
+  text-decoration-line: underline;
   text-decoration-skip-ink: none;
   text-underline-offset: 2px;
 }
 
-.content__card-link:hover .content__video-card-description {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.content__card-link:active .content__video-card-description-container,
-.content__card-link_current .content__video-card-description-container {
+.content__card-link:active,
+.content__card-link_current {
   background-color: #545050;
 }
 
@@ -323,7 +319,7 @@ button {
 }
 
 .content__card-link_current .content__video-card-title,
-.content__card-link_current .content__video-card-description {
+.content__card-link_current .content__video-card-description-text {
   text-decoration: none;
 }
 
@@ -358,4 +354,22 @@ button {
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
   background-color: #d9d9d9;
+}
+
+
+@media (max-width: 760px) {
+  .content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    inline-size: min(calc(100% - 32px), 560px);
+  }
+
+  .content__details {
+    gap: 20px;
+  }
+
+  .title {
+    font-size: clamp(56px, 12vw, 75px);
+    line-height: 0.9;
+  }
 }
